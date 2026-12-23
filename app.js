@@ -392,18 +392,18 @@ function renderDialList() {
     const total = d.lines.filter(l => l.r === 'B').length;
     const done = countDone(d);
     const st = S.dial[d.id] || {};
-    return `<div class="card dcard" data-act="open-dial" data-id="${d.id}">
+    return `<button class="card dcard" data-act="open-dial" data-id="${d.id}">
       <div class="row spread"><div><b>${esc(d.title)}</b><div class="mut small">${esc(d.topic)} · ${d.lines.length} جملة</div></div>
       <div class="pill">${esc(d.level)}</div></div>
       <div class="bar"><i style="width:${Math.round(done / total * 100)}%"></i></div>
       <div class="mut tiny">${done}/${total} من جملك${st.best ? ' · أحسن ' + st.best : ''}</div>
-    </div>`;
+    </button>`;
   }).join('')}`;
 }
 function renderDial() {
   const d = DIALOGUES.find(x => x.id === ui.dlg);
   if (!d) { ui.dlg = null; return renderDialList(); }
-  const st = S.dial[d.id] || (S.dial[d.id] = { done: {}, best: 0 });
+  const st = S.dial[d.id] || (S.dial[d.id] = { done: {}, best: 0 }); if (!st.done) st.done = {};
   const bIdxs = d.lines.map((l, i) => l.r === 'B' ? i : -1).filter(i => i >= 0);
   const cur = bIdxs.find(i => st.done[i] == null);
   const curIdx = cur == null ? -1 : cur;
@@ -427,8 +427,10 @@ function renderDial() {
       <div class="row2">
         <button class="btn sec small" data-act="say" data-t="${esc(l.en)}">🔊</button>
         <button class="btn sec small" data-act="say" data-t="${esc(l.en)}" data-slow="1">🐢</button>
-        ${mine ? `<button class="btn small recbtn" data-act="rec" data-kind="dial" data-t="${esc(l.en)}" data-d="${d.id}" data-i="${i}" ${isCur ? '' : 'disabled'}>🎙 ${isCur ? 'سجل' : 'خلصت'}</button>` : ''}
-        ${doneScore != null ? `<span class="sc sm ${scoreCls(doneScore)}">${doneScore}</span>` : ''}
+        ${mine ? `<button class="btn small recbtn" data-act="rec" data-kind="dial" data-t="${esc(l.en)}" data-d="${d.id}" data-i="${i}" ${isCur ? '' : 'disabled'}>🎙 ${isCur ? 'سجل' : (doneScore != null ? 'خلصت' : 'بعدين')}</button>` : ''}
+        ${doneScore != null && doneScore >= 0 ? `<span class="sc sm ${scoreCls(doneScore)}">${doneScore}</span>` : ''}
+        ${doneScore === -1 ? `<span class="pill">تخطي</span>` : ''}
+        ${isCur ? `<button class="btn sec small" data-act="skip-line" data-d="${d.id}" data-i="${i}">تخطي</button>` : ''}
       </div>
       <div class="say mut tiny"></div>
       <div class="res"></div>
@@ -472,7 +474,7 @@ function renderProg() {
   return `
   <div class="card">
     <h2>تقدمك</h2>
-    <div class="ringwrap"><div class="ring2"><b>${avg || '—'}</b><small>متوسط آخر ${last.length || 0}</small></div>
+    <div class="ringwrap"><div class="ring2" style="background:conic-gradient(var(--ac) 0 ${avg}%,#1b2547 ${avg}% 100%)"><b>${avg || '—'}</b><small>متوسط آخر ${last.length || 0}</small></div>
     <div class="statcol"><div class="stat"><b>${total}</b><small>محاولة</small></div><div class="stat"><b>${streak()}</b><small>يوم متصل</small></div><div class="stat"><b>${mins}</b><small>دقيقة تقريباً</small></div></div></div>
   </div>
   <div class="card"><h2>آخر ٧ أيام</h2>
@@ -556,6 +558,12 @@ document.addEventListener('click', async (e) => {
     return;
   }
   if (act === 'next-line') { await advanceDial(btn.dataset.d, Number(btn.dataset.i)); return; }
+  if (act === 'skip-line') {
+    const dd = S.dial[btn.dataset.d] || (S.dial[btn.dataset.d] = { done: {}, best: 0 });
+    if (!dd.done) dd.done = {};
+    dd.done[Number(btn.dataset.i)] = -1; save();
+    await advanceDial(btn.dataset.d, Number(btn.dataset.i)); return;
+  }
   if (act === 'back-dials') { ui.dlg = null; render(); window.scrollTo(0, 0); return; }
   if (act === 'open-free') { ui.freeIdx = Number(btn.dataset.i) || 0; ui.freeRes = null; ui.tab = 'free'; S.tab = ui.tab; save(); render(); window.scrollTo(0, 0); return; }
   if (act === 'next-prompt') { ui.freeIdx = (ui.freeIdx + 1) % PROMPTS.length; ui.freeRes = null; render(); return; }
@@ -563,9 +571,9 @@ document.addEventListener('click', async (e) => {
   if (act === 'toggle-auto') { ui.auto = !ui.auto; render(); return; }
   if (act === 'reset-dial') { S.dial[btn.dataset.id] = { done: {}, best: 0 }; save(); render(); return; }
   if (act === 'settings') { ui.settings = !ui.settings; render(); return; }
-  if (act === 'level') { S.level = btn.dataset.l; save(); render(); return; }
+  if (act === 'level') { const ki = $('#keyin'); if (ki && ki.value.trim()) localStorage.setItem('spk.key', ki.value.trim()); S.level = btn.dataset.l; save(); render(); return; }
   if (act === 'voice') { S.voice = btn.dataset.v; save(); audioCache.clear(); render(); return; }
-  if (act === 'finish-onb') { const k = $('#keyin'); if (k) { localStorage.setItem('spk.key', k.value.trim()); } S.onb = true; save(); render(); return; }
+  if (act === 'finish-onb') { const k = $('#keyin'); if (k) { localStorage.setItem('spk.key', k.value.trim()); } S.onb = true; save(); render(); window.scrollTo(0, 0); return; }
   if (act === 'save-key') { const k = $('#keyin'); if (k) { localStorage.setItem('spk.key', k.value.trim()); audioCache.clear(); toast('اتحفظ'); } return; }
   if (act === 'test-key') {
     const k = $('#keyin'); if (k) localStorage.setItem('spk.key', k.value.trim());

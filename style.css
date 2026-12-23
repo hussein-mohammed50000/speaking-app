@@ -105,3 +105,5 @@ input:focus{border-color:var(--ac)}
 .onb .lead{color:var(--mut);font-size:14.5px;margin:0 0 12px;text-align:center}
 .logo{width:74px;height:74px;border-radius:22px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:flex;align-items:center;justify-content:center;margin:18px auto 8px;font-size:36px;box-shadow:0 10px 30px #2dd4a744}
 body.onb header,body.onb nav{display:none}
+.dcard{width:100%;text-align:start;font:inherit;color:inherit;display:block;cursor:pointer}
+.dcard:active{border-color:var(--ac)}

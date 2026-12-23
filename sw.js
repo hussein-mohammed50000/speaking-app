@@ -1,5 +1,5 @@
-const C = 'kalemi-v1';
-const ASSETS = ['./', './index.html', './style.css?v=1', './app.js?v=1', './data.js?v=1', './manifest.webmanifest', './icon-192.png'];
+const C = 'kalemi-v2';
+const ASSETS = ['./', './index.html', './style.css?v=2', './app.js?v=2', './data.js?v=2', './manifest.webmanifest', './icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()).catch(() => { })); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
