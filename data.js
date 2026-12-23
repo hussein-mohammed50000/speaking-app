@@ -142,6 +142,40 @@ const DRILLS = [
       { en: "Did you see the full moon?", ar: "شوفت القمر لما بقى بدر؟" },
       { en: "That is a bad idea, man.", ar: "دي فكرة وحشة يا صاحبي." }
     ]
+  },
+  {
+    id: "sz",
+    name: "S و Z",
+    sub: "bus / buzz",
+    tip: "الـ S صوت هوا من غير زنة، والـ Z فيه زنة من الزور زي صوت النحلة. لو خلطت بينهم bus تبقى buzz وده بيغير الكلمة.",
+    lines: [
+      { en: "bus / buzz", ar: "أتوبيس / طنين" },
+      { en: "price / prize", ar: "سعر / جايزة" },
+      { en: "place / plays", ar: "مكان / بيلعب" },
+      { en: "loose / lose", ar: "واسع / يخسر" },
+      { en: "eyes / ice", ar: "عيون / تلج" },
+      { en: "He plays at the same place every week.", ar: "هو بيلعب في نفس المكان كل أسبوع." },
+      { en: "The prize was a free bus ticket.", ar: "الجايزة كانت تذكرة أتوبيس مجانية." },
+      { en: "Put some ice on your eyes.", ar: "حط تلج على عينيك." }
+    ]
+  },
+  {
+    id: "cluster",
+    name: "كلمات صعبة",
+    sub: "strengths / texts",
+    tip: "في كلمات فيها ساكنين ورا بعض (st، nths، kst). أهم قاعدة: متحطش حركة بينهم. جرب تقولها بالراحة الأول وبعدين سرّع.",
+    lines: [
+      { en: "strengths", ar: "نقاط القوة" },
+      { en: "texts", ar: "رسايل" },
+      { en: "asked", ar: "سأل" },
+      { en: "months", ar: "شهور" },
+      { en: "desks", ar: "مكاتب" },
+      { en: "guests", ar: "ضيوف" },
+      { en: "What are your strengths?", ar: "إيه نقاط قوتك؟" },
+      { en: "He asked me to send the texts today.", ar: "طلب مني أبعت الرسايل النهاردة." },
+      { en: "I have been here for six months.", ar: "أنا هنا من ست شهور." },
+      { en: "The guests are waiting at the desks.", ar: "الضيوف مستنيين عند المكاتب." }
+    ]
   }
 ];
 
@@ -372,6 +406,121 @@ const DIALOGUES = [
       { r: "B", en: "I will have it to you in an hour.", ar: "هيكون عندك في خلال ساعة." },
       { r: "A", en: "Perfect, thank you.", ar: "تمام، شكرا." },
       { r: "B", en: "And again, sorry for holding things up.", ar: "وآسف تاني إني عطلتكم." }
+    ]
+  }
+,
+  {
+    id: "pharmacy",
+    title: "في الصيدلية",
+    level: "B1",
+    topic: "صحة",
+    note: "تطلب دوا لصداع، تسأل عن الجرعة، وتسأل لو محتاج روشتة.",
+    lines: [
+      { r: "A", en: "Hi, how can I help you?", ar: "أهلا، أساعدك إزاي؟" },
+      { r: "B", en: "Hi, I have had a bad headache since this morning.", ar: "أهلا، عندي صداع وحش من الصبح." },
+      { r: "A", en: "Do you want something mild or something stronger?", ar: "تحب حاجة خفيفة ولا أقوى؟" },
+      { r: "B", en: "Something mild, please. I still have to work today.", ar: "خفيفة من فضلك. لسه عندي شغل النهاردة." },
+      { r: "A", en: "These are good. Take one every six hours, after food.", ar: "دول كويسين. خد واحدة كل ست ساعات بعد الأكل." },
+      { r: "B", en: "Do I need a prescription for them?", ar: "محتاج روشتة عشانهم؟" },
+      { r: "A", en: "No, these are over the counter.", ar: "لأ، دول من غير روشتة." },
+      { r: "B", en: "Great. And do you have something for a sore throat?", ar: "تمام. وعندك حاجة لالتهاب الزور؟" },
+      { r: "A", en: "Try these lozenges. They help a lot.", ar: "جرب الأقراص دي. بتساعد كتير." },
+      { r: "B", en: "I will take both. How much is that?", ar: "هاخد الاتنين. الحساب كام؟" }
+    ]
+  },
+  {
+    id: "bank",
+    title: "في البنك",
+    level: "B1",
+    topic: "فلوس",
+    note: "تفتح حساب، تسأل عن الرسوم، وتسأل عن الكارت.",
+    lines: [
+      { r: "A", en: "Good morning. What can I do for you?", ar: "صباح الخير. أعمللك إيه؟" },
+      { r: "B", en: "Good morning. I would like to open a checking account.", ar: "صباح الخير. عايز أفتح حساب جاري." },
+      { r: "A", en: "Are you a new customer with us?", ar: "إنت عميل جديد عندنا؟" },
+      { r: "B", en: "Yes, this is my first time here.", ar: "أيوه، دي أول مرة ليا هنا." },
+      { r: "A", en: "I will need your ID and proof of address.", ar: "هحتاج الهوية وإثبات العنوان." },
+      { r: "B", en: "I have both. Is there a monthly fee?", ar: "معايا الاتنين. في رسوم شهرية؟" },
+      { r: "A", en: "Not if you keep a small balance in the account.", ar: "لأ، لو سبت رصيد صغير في الحساب." },
+      { r: "B", en: "That works. And how long does the card take to arrive?", ar: "ده يمشي. والكارت بيوصل في قد إيه؟" },
+      { r: "A", en: "About seven to ten business days.", ar: "حوالي سبعة لعشرة أيام عمل." },
+      { r: "B", en: "Perfect. Thank you for your help.", ar: "تمام. شكرا على مساعدتك." }
+    ]
+  },
+  {
+    id: "interview",
+    title: "مقابلة شغل",
+    level: "B2",
+    topic: "شغل",
+    note: "أسئلة المقابلة المعتادة: عرّفني بنفسك، نقاط قوتك، وليه إنت هنا. اتكلم بثقة وببطء.",
+    lines: [
+      { r: "A", en: "Thanks for coming in. Tell me a little about yourself.", ar: "شكرا إنك جيت. عرّفني بنفسك شوية." },
+      { r: "B", en: "Sure. I have been working in customer service for about two years.", ar: "أكيد. أنا بشتغل في خدمة العملاء من حوالي سنتين." },
+      { r: "A", en: "What do you do in your current role?", ar: "بتعمل إيه في شغلك الحالي؟" },
+      { r: "B", en: "I handle online orders and solve problems for customers over the phone.", ar: "بتابع الأوردرات الأونلاين وبحل مشاكل العملاء على التليفون." },
+      { r: "A", en: "What would you say is your biggest strength?", ar: "إيه أكبر نقطة قوة عندك؟" },
+      { r: "B", en: "I stay calm when a customer is upset, and I follow up until it is fixed.", ar: "بفضل هادي لما العميل يكون متضايق، وبتابع لحد ما المشكلة تتحل." },
+      { r: "A", en: "And a weakness?", ar: "ونقطة ضعف؟" },
+      { r: "B", en: "I used to speak too fast when I was nervous, so I have been practicing slowing down.", ar: "كنت بتكلم بسرعة لما بتوتر، فبقيت أتدرب إني أهدي السرعة." },
+      { r: "A", en: "Good answer. Do you have any questions for me?", ar: "إجابة حلوة. عندك أسئلة ليا؟" },
+      { r: "B", en: "Yes, what does a typical day look like on this team?", ar: "أيوه، اليوم العادي في الفريق ده شكله إيه؟" }
+    ]
+  },
+  {
+    id: "friendcall",
+    title: "تليفون لصاحبك",
+    level: "B2",
+    topic: "كلام ودود",
+    note: "مكالمة عادية: تسأل عن أحواله، تحكي حاجة حصلتلك، وتتفق على مقابلة.",
+    lines: [
+      { r: "A", en: "Hey, what is up? Long time no talk.", ar: "هاي، أخبارك؟ بقالنا كتير متكلمناش." },
+      { r: "B", en: "I know, man. Work has been crazy lately.", ar: "عارف يا صاحبي. الشغل بقى مجنون اليومين دول." },
+      { r: "A", en: "Same here. Are you still on the night shift?", ar: "وأنا كمان. إنت لسه على الشيفت الليلي؟" },
+      { r: "B", en: "Yeah, I finish around two in the morning.", ar: "أيوه، بخلص حوالي اتنين بعد نص الليل." },
+      { r: "A", en: "That sounds rough. Do you get any days off?", ar: "ده صعب. بتاخد أيام إجازة؟" },
+      { r: "B", en: "I have Sunday and Monday off. We should grab breakfast.", ar: "عندي الأحد والاتنين أجازة. يلا نفطر مع بعض." },
+      { r: "A", en: "I am in. There is a new place near my building.", ar: "أنا معاك. في مكان جديد جنب عمارتي." },
+      { r: "B", en: "Perfect. Text me the address and I will be there.", ar: "تمام. ابعتلي العنوان وأنا هكون هناك." },
+      { r: "A", en: "Will do. And bring your brother if he is free.", ar: "هبعت. وهات أخوك لو فاضي." },
+      { r: "B", en: "I will ask him. Talk soon.", ar: "هسأله. هكلمك قريب." }
+    ]
+  },
+  {
+    id: "meeting",
+    title: "خلاف محترم في اجتماع",
+    level: "C1",
+    topic: "شغل",
+    note: "تعترض من غير ما تخنق حد: اتفق في الجزء الأول، اعترض في الجزء التاني، واقترح بديل.",
+    lines: [
+      { r: "A", en: "So I think we should launch next week and fix issues later.", ar: "فأنا شايف إننا نطلق الأسبوع الجاي ونصلح المشاكل بعدين." },
+      { r: "B", en: "I hear you on the timing, but I am not sure that is safe for us.", ar: "فاهمك بخصوص التوقيت، بس مش متأكد إن ده آمن علينا." },
+      { r: "A", en: "What is your concern exactly?", ar: "قلقك إيه بالظبط؟" },
+      { r: "B", en: "We still have two open bugs, and both are in the checkout flow.", ar: "لسه عندنا باجين مفتوحين، والاتنين في مسار الدفع." },
+      { r: "A", en: "Fair point. How much time do you need?", ar: "نقطة عادلة. محتاج وقت قد إيه؟" },
+      { r: "B", en: "Three more days would let us test it properly.", ar: "تلات أيام كمان تخلينا نجربه صح." },
+      { r: "A", en: "Could we launch to a small group first?", ar: "ينفع نطلق لمجموعة صغيرة الأول؟" },
+      { r: "B", en: "That would work. We can start with ten percent of users.", ar: "ده هيمشي. نبدأ بعشرة في المية من المستخدمين." },
+      { r: "A", en: "Great, let us go with that. Can you own the testing?", ar: "تمام، خلينا نمشي كده. تقدر تمسك الاختبار؟" },
+      { r: "B", en: "Yes, I will send an update every morning.", ar: "أيوه، هبعت تحديث كل صباح." }
+    ]
+  },
+  {
+    id: "client",
+    title: "شرح تأخير لعميل",
+    level: "C1",
+    topic: "شغل",
+    note: "مكالمة صعبة: تعتذر، تشرح باختصار، وتدي حل وميعاد. من غير مبالغة في الاعتذار.",
+    lines: [
+      { r: "A", en: "I was told my order would arrive yesterday. It is still not here.", ar: "قالولي الأوردر هيوصل امبارح. لسه مجاش." },
+      { r: "B", en: "You are right, and I am sorry. The carrier had a delay at the hub.", ar: "كلامك صح، وأنا آسف. شركة الشحن اتأخرت في مركز التوزيع." },
+      { r: "A", en: "This is the second time this month.", ar: "دي تاني مرة الشهر ده." },
+      { r: "B", en: "I understand why that is frustrating. Let me check what I can do today.", ar: "فاهم ليه ده مزعج. خليني أشوف أعمل إيه النهاردة." },
+      { r: "A", en: "I need it by Friday. I am traveling.", ar: "محتاجها قبل الجمعة. أنا مسافر." },
+      { r: "B", en: "I can send a replacement with express shipping today, no extra charge.", ar: "أقدر أبعت بديل بشحن سريع النهاردة من غير أي زيادة." },
+      { r: "A", en: "Will it get here by Friday for sure?", ar: "هيوصل قبل الجمعة أكيد؟" },
+      { r: "B", en: "Express usually takes two days, so yes, it should be there Thursday.", ar: "السريع بياخد يومين عادة، فالمفروض يوصل الخميس." },
+      { r: "A", en: "Okay. Please send me the tracking number.", ar: "ماشي. ابعتلي رقم التتبع لو سمحت." },
+      { r: "B", en: "I will email it to you within the hour. Thanks for your patience.", ar: "هبعتهولك على الإيميل في خلال ساعة. شكرا على سعة صدرك." }
     ]
   }
 ];
