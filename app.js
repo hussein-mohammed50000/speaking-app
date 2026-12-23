@@ -388,7 +388,7 @@ function renderDialList() {
   const list = DIALOGUES.filter(d => !f || d.level === f).slice().sort((a, b) => lvIdx(a.level) - lvIdx(b.level));
   return `
   <div class="chips"><button class="${!f ? 'on' : ''}" data-act="dfilter" data-l="">الكل</button>
-  ${['A2', 'B1', 'B2'].map(l => `<button class="${f === l ? 'on' : ''}" data-act="dfilter" data-l="${l}">${l}</button>`).join('')}</div>
+  ${['A2', 'B1', 'B2', 'C1'].map(l => `<button class="${f === l ? 'on' : ''}" data-act="dfilter" data-l="${l}">${l}</button>`).join('')}</div>
   <div class="card soft"><div class="mut small">في الحوار إنت بتتكلم دور واحد بس (اللي مكتوب «إنت»)، والتطبيق بيقول دور التاني بصوت أمريكاني. سجل كل جملة بتاعتك واتقيّم، وبعدين كمّل.</div></div>
   ${list.map(d => {
     const total = d.lines.filter(l => l.r === 'B').length;
