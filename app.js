@@ -266,6 +266,8 @@ function freeHtml(j) {
   </div>`;
 }
 
+ui.freeIdx = Math.max(0, PROMPTS.indexOf(promptOfDay()));
+
 /* ---------------- header / nav ---------------- */
 function header() {
   return `<div><div class="brand">كلامي</div><div class="sub">نطق وحوارات</div></div>
@@ -566,7 +568,12 @@ document.addEventListener('click', async (e) => {
   }
   if (act === 'back-dials') { ui.dlg = null; render(); window.scrollTo(0, 0); return; }
   if (act === 'open-free') { ui.freeIdx = Number(btn.dataset.i) || 0; ui.freeRes = null; ui.tab = 'free'; S.tab = ui.tab; save(); render(); window.scrollTo(0, 0); return; }
-  if (act === 'next-prompt') { ui.freeIdx = (ui.freeIdx + 1) % PROMPTS.length; ui.freeRes = null; render(); return; }
+  if (act === 'next-prompt') {
+    const pool = PROMPTS.map((p, i) => i).filter(i => lvIdx(PROMPTS[i].lv) <= lvIdx(S.level) + 1);
+    const pick = pool.filter(i => i !== ui.freeIdx);
+    ui.freeIdx = pick.length ? pick[Math.floor(Math.random() * pick.length)] : (ui.freeIdx + 1) % PROMPTS.length;
+    ui.freeRes = null; render(); return;
+  }
   if (act === 'dfilter') { ui.dlgFilter = btn.dataset.l; render(); return; }
   if (act === 'toggle-auto') { ui.auto = !ui.auto; render(); return; }
   if (act === 'reset-dial') { S.dial[btn.dataset.id] = { done: {}, best: 0 }; save(); render(); return; }
